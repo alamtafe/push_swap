@@ -17,10 +17,10 @@ void	reverse_rotate(t_stack **stack)
 	t_stack	*last;
 	t_stack	*before_last;
 
-	if (!stack || !*stack)
+	if (!stack || !*stack || !(*stack)->next)
 		return ;
 	before_last = *stack;
-	while (before_last->next->next)
+	while (before_last->next && before_last->next->next)
 		before_last = before_last->next;
 	last = before_last->next;
 	last->next = *stack;

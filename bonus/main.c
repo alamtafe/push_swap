@@ -21,5 +21,6 @@ int	main(int ac, char **av)
 		return (0);
 	checker(&stacks);
 	free_list(&stacks.a);
+	free_list(&stacks.b);
 	return (0);
 }

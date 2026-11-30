@@ -59,7 +59,10 @@ void	checker(t_stacks *stacks)
 	while (line)
 	{
 		if (!run_ops(stacks, line, &bench))
+		{
+			free(line);
 			return ;
+		}
 		free(line);
 		line = get_next_line(0);
 	}

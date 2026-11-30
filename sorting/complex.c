@@ -26,8 +26,9 @@ void	radix_sort(t_stacks *stacks, t_bench *bench)
 	int	i;
 	int	j;
 
-	stacks->b = NULL;
 	size = lst_size(stacks->a);
+	if (is_sorted(stacks->a) || check_size(stacks, bench))
+		return ;
 	max_bits = cal_max_bits(size - 1);
 	i = 0;
 	while (i < max_bits)

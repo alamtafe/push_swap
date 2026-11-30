@@ -17,7 +17,8 @@ void	selction_sort(t_stacks *stacks, t_bench *bench)
 	int	size;
 
 	size = lst_size(stacks->a);
-	stacks->b = NULL;
+	if (size == 3)
+		sort_three(stacks, bench);
 	while (size > 1)
 	{
 		mov_min_to_top(&stacks->a, find_min(stacks->a), size, bench);

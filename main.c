@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h>
 
 int	write_err(void)
 {
@@ -62,6 +61,7 @@ int	main(int ac, char **av)
 	int			strategy;
 
 	strategy = 3;
+	stacks.b = NULL;
 	ft_bzero(&bench, sizeof(t_bench));
 	if (ac < 2)
 		return (0);

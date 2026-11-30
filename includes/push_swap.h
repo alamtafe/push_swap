@@ -29,7 +29,6 @@ typedef struct s_bench
 	int				bench;
 	double			disorder;
 	char			*strategy;
-	char			*complexity;
 	int				ops;
 	int				sa;
 	int				sb;
@@ -54,8 +53,7 @@ typedef struct s_stacks
 # define MEDIUM 1
 # define COMPLEX 2
 # define ADAPTIVE 3
-# define BENCH 4
-# define BAD_FLAG 5
+# define BAD_FLAG 4
 
 int					check_is_flag(char *av);
 int					get_flag(char *av);
@@ -70,8 +68,6 @@ void				set_index(t_stack *stack);
 int					find_sqrt(int n);
 void				mov_max_to_top_index(t_stacks *stacks, int max, int *run_sa,
 						t_bench *bench);
-void				push_chunks(t_stacks *stacks, int chunk_size, int *min_max,
-						t_bench *bench);
 int					cal_max_bits(int n);
 double				compute_disorder(t_stack *a);
 // prototype of utils for parsing:
@@ -85,6 +81,7 @@ char				*ft_strdup(const char *s);
 char				*ft_substr(char const *s, unsigned int start, size_t len);
 size_t				ft_strlen(const char *s);
 int					ft_strcmp(const char *s1, const char *s2);
+int					check_size(t_stacks *stacks, t_bench *bench);
 // prototype parsing prototype :
 t_stack				*parsing(int ac, char **av);
 t_stack				*bonus_parsing(int ac, char **av);
@@ -114,6 +111,7 @@ void				chunk_sort(t_stacks *stacks, t_bench *bench);
 void				radix_sort(t_stacks *stacks, t_bench *bench);
 void				adaptive(t_stacks *stacks, t_bench *bench);
 void				sort_stack(t_stacks *stacks, t_bench *bench, int strategy);
+void				sort_three(t_stacks *stacks, t_bench *bench);
 // print error
 int					write_err(void);
 // bonus prototyoe :
