@@ -22,27 +22,27 @@ int	write_err(void)
 int	run_ops(t_stacks *stacks, char *line, t_bench *bench)
 {
 	if (ft_strcmp(line, "ra\n") == 0)
-		ra(&stacks->a, bench, 0);
+		ra(&stacks->a, bench);
 	else if (ft_strcmp(line, "rb\n") == 0)
-		rb(&stacks->b, bench, 0);
+		rb(&stacks->b, bench);
 	else if (ft_strcmp(line, "rr\n") == 0)
-		rr(&stacks->a, &stacks->b, bench, 0);
+		rr(&stacks->a, &stacks->b, bench);
 	else if (ft_strcmp(line, "sa\n") == 0)
-		sa(&stacks->a, bench, 0);
+		sa(&stacks->a, bench);
 	else if (ft_strcmp(line, "sb\n") == 0)
-		sb(&stacks->b, bench, 0);
+		sb(&stacks->b, bench);
 	else if (ft_strcmp(line, "ss\n") == 0)
-		ss(&stacks->a, &stacks->b, bench, 0);
+		ss(&stacks->a, &stacks->b, bench);
 	else if (ft_strcmp(line, "rra\n") == 0)
-		rra(&stacks->a, bench, 0);
+		rra(&stacks->a, bench);
 	else if (ft_strcmp(line, "rrb\n") == 0)
-		rrb(&stacks->b, bench, 0);
+		rrb(&stacks->b, bench);
 	else if (ft_strcmp(line, "rrr\n") == 0)
-		rrr(&stacks->a, &stacks->b, bench, 0);
+		rrr(&stacks->a, &stacks->b, bench);
 	else if (ft_strcmp(line, "pa\n") == 0)
-		pa(&stacks->a, &stacks->b, bench, 0);
+		pa(&stacks->a, &stacks->b, bench);
 	else if (ft_strcmp(line, "pb\n") == 0)
-		pb(&stacks->b, &stacks->a, bench, 0);
+		pb(&stacks->b, &stacks->a, bench);
 	else
 		return (write_err());
 	return (1);
@@ -55,6 +55,7 @@ void	checker(t_stacks *stacks)
 
 	stacks->b = NULL;
 	ft_bzero(&bench, sizeof(t_bench));
+	bench.print_ops = 0;
 	line = get_next_line(0);
 	while (line)
 	{

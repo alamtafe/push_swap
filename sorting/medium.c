@@ -37,10 +37,10 @@ void	back_to_a(t_stacks *stacks, int max, t_bench *bench)
 	while (stacks->b)
 	{
 		mov_max_to_top_index(stacks, max, &run_sa, bench);
-		pa(&stacks->a, &stacks->b, bench, 1);
+		pa(&stacks->a, &stacks->b, bench);
 		if (run_sa)
 		{
-			sa(&stacks->a, bench, 1);
+			sa(&stacks->a, bench);
 			run_sa = 0;
 			max--;
 		}
@@ -52,11 +52,11 @@ void	rotate_to_chunk(t_stacks *stacks, int *run_rr, t_bench *bench)
 {
 	if (*run_rr)
 	{
-		rr(&stacks->a, &stacks->b, bench, 1);
+		rr(&stacks->a, &stacks->b, bench);
 		*run_rr = 0;
 	}
 	else
-		ra(&stacks->a, bench, 1);
+		ra(&stacks->a, bench);
 	return ;
 }
 
@@ -76,10 +76,10 @@ void	push_chunks(t_stacks *stacks, int chunk_size, int *min_max,
 		{
 			if (run_rr)
 			{
-				rb(&stacks->b, bench, 1);
+				rb(&stacks->b, bench);
 				run_rr = 0;
 			}
-			pb(&stacks->b, &stacks->a, bench, 1);
+			pb(&stacks->b, &stacks->a, bench);
 			if (stacks->b->index <= mid)
 				run_rr = 1;
 			j++;

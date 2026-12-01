@@ -15,7 +15,7 @@
 static void	back_to_a(t_stack **a, t_stack **b, t_bench *bench)
 {
 	while (*b)
-		pa(a, b, bench, 1);
+		pa(a, b, bench);
 	return ;
 }
 
@@ -37,9 +37,9 @@ void	radix_sort(t_stacks *stacks, t_bench *bench)
 		while (j < size)
 		{
 			if (stacks->a->index >> i & 1)
-				ra(&stacks->a, bench, 1);
+				ra(&stacks->a, bench);
 			else
-				pb(&stacks->b, &stacks->a, bench, 1);
+				pb(&stacks->b, &stacks->a, bench);
 			j++;
 		}
 		back_to_a(&stacks->a, &stacks->b, bench);

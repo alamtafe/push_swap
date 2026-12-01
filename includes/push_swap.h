@@ -13,6 +13,7 @@
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
+# include <limits.h>
 # include <stdint.h>
 # include <stdlib.h>
 # include <unistd.h>
@@ -41,6 +42,7 @@ typedef struct s_bench
 	int				rra;
 	int				rrb;
 	int				rrr;
+	int				print_ops;
 }					t_bench;
 
 typedef struct s_stacks
@@ -91,20 +93,20 @@ t_stack				*new_list(int value);
 int					lst_size(t_stack *stack);
 // opration prototype :
 void				swap(t_stack **stack);
-void				sa(t_stack **a, t_bench *bench, int print_op);
-void				sb(t_stack **b, t_bench *bench, int print_op);
-void				ss(t_stack **a, t_stack **b, t_bench *bench, int print_op);
+void				sa(t_stack **a, t_bench *bench);
+void				sb(t_stack **b, t_bench *bench);
+void				ss(t_stack **a, t_stack **b, t_bench *bench);
 void				push(t_stack **dest, t_stack **src);
-void				pa(t_stack **a, t_stack **b, t_bench *bench, int print_op);
-void				pb(t_stack **b, t_stack **a, t_bench *bench, int print_op);
+void				pa(t_stack **a, t_stack **b, t_bench *bench);
+void				pb(t_stack **b, t_stack **a, t_bench *bench);
 void				rotate(t_stack **stack);
-void				ra(t_stack **a, t_bench *bench, int print_op);
-void				rb(t_stack **b, t_bench *bench, int print_op);
-void				rr(t_stack **a, t_stack **b, t_bench *bench, int print_op);
+void				ra(t_stack **a, t_bench *bench);
+void				rb(t_stack **b, t_bench *bench);
+void				rr(t_stack **a, t_stack **b, t_bench *bench);
 void				reverse_rotate(t_stack **stack);
-void				rra(t_stack **a, t_bench *bench, int print_op);
-void				rrb(t_stack **b, t_bench *bench, int print_op);
-void				rrr(t_stack **a, t_stack **b, t_bench *bench, int print_op);
+void				rra(t_stack **a, t_bench *bench);
+void				rrb(t_stack **b, t_bench *bench);
+void				rrr(t_stack **a, t_stack **b, t_bench *bench);
 // sorting ptototype :
 void				selction_sort(t_stacks *stacks, t_bench *bench);
 void				chunk_sort(t_stacks *stacks, t_bench *bench);

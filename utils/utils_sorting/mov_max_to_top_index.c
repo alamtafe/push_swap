@@ -24,13 +24,13 @@ void	mov_max_to_top_index(t_stacks *stacks, int max, int *run_sa,
 	{
 		if (max - 1 == stacks->b->index)
 		{
-			pa(&stacks->a, &stacks->b, bench, 1);
+			pa(&stacks->a, &stacks->b, bench);
 			*run_sa = 1;
 		}
 		else if (pos > size / 2)
-			rrb(&stacks->b, bench, 1);
+			rrb(&stacks->b, bench);
 		else
-			rb(&stacks->b, bench, 1);
+			rb(&stacks->b, bench);
 	}
 	return ;
 }

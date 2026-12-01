@@ -22,11 +22,11 @@ void	sort_three(t_stacks *stacks, t_bench *bench)
 	b = stacks->a->next->value;
 	c = stacks->a->next->next->value;
 	if (a > b && a > c)
-		ra(&stacks->a, bench, 1);
+		ra(&stacks->a, bench);
 	else if (b > a && b > c)
-		rra(&stacks->a, bench, 1);
+		rra(&stacks->a, bench);
 	if (stacks->a->value > stacks->a->next->value)
-		sa(&stacks->a, bench, 1);
+		sa(&stacks->a, bench);
 	return ;
 }
 
@@ -40,13 +40,13 @@ void	sort_small(t_stacks *stacks, t_bench *bench, int size)
 	{
 		min = find_min(stacks->a);
 		mov_min_to_top(&stacks->a, min, size, bench);
-		pb(&stacks->b, &stacks->a, bench, 1);
+		pb(&stacks->b, &stacks->a, bench);
 		size--;
 		pushed++;
 	}
 	sort_three(stacks, bench);
 	while (pushed-- > 0)
-		pa(&stacks->a, &stacks->b, bench, 1);
+		pa(&stacks->a, &stacks->b, bench);
 }
 
 int	check_size(t_stacks *stacks, t_bench *bench)
@@ -55,7 +55,10 @@ int	check_size(t_stacks *stacks, t_bench *bench)
 
 	size = lst_size(stacks->a);
 	if (size == 2)
-		sa(&stacks->a, bench, 1);
+	{
+		sa(&stacks->a, bench);
+		return (1);
+	}
 	else if (size == 3)
 	{
 		sort_three(stacks, bench);
@@ -71,21 +74,20 @@ int	check_size(t_stacks *stacks, t_bench *bench)
 
 void	adaptive(t_stacks *stacks, t_bench *bench)
 {
-	bench->disorder = compute_disorder(stacks->a);
 	if (bench->disorder < 0.2)
 	{
 		selction_sort(stacks, bench);
-		bench->strategy = "adaptive O(n^2)";
+		bench->strategy = "Adaptive O(n^2)";
 	}
 	else if (bench->disorder >= 0.2 && bench->disorder < 0.5)
 	{
 		chunk_sort(stacks, bench);
-		bench->strategy = "adaptive O(n√n)";
+		bench->strategy = "Adaptive O(n√n)";
 	}
 	else
 	{
 		radix_sort(stacks, bench);
-		bench->strategy = "adaptive O(n log n)";
+		bench->strategy = "Adaptive O(n log n)";
 	}
 	return ;
 }

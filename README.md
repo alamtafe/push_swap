@@ -1,4 +1,4 @@
-*This project has been created as partof the 42 curriculum by alamtafe, malouazz*
+*This project has been created as partof the 42 curriculum by alamtafe, malouazz.*
 
 # push_swap
 

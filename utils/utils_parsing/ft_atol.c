@@ -12,8 +12,6 @@
 
 #include "push_swap.h"
 
-#define LONG_MAX 9223372036854775807
-
 long	ft_atol(char *str)
 {
 	long	res;

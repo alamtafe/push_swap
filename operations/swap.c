@@ -26,29 +26,29 @@ void	swap(t_stack **stack)
 	*stack = tmp;
 }
 
-void	sa(t_stack **a, t_bench *bench, int print_op)
+void	sa(t_stack **a, t_bench *bench)
 {
 	swap(a);
-	if (print_op)
+	if (bench->print_ops)
 		write(1, "sa\n", 3);
 	bench->sa++;
 	bench->ops++;
 }
 
-void	sb(t_stack **b, t_bench *bench, int print_op)
+void	sb(t_stack **b, t_bench *bench)
 {
 	swap(b);
-	if (print_op)
+	if (bench->print_ops)
 		write(1, "sb\n", 3);
 	bench->sb++;
 	bench->ops++;
 }
 
-void	ss(t_stack **a, t_stack **b, t_bench *bench, int print_op)
+void	ss(t_stack **a, t_stack **b, t_bench *bench)
 {
 	swap(a);
 	swap(b);
-	if (print_op)
+	if (bench->print_ops)
 		write(1, "ss\n", 3);
 	bench->ss++;
 	bench->ops++;

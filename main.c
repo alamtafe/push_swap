@@ -65,6 +65,7 @@ int	main(int ac, char **av)
 	ft_bzero(&bench, sizeof(t_bench));
 	if (ac < 2)
 		return (0);
+	bench.print_ops = 1;
 	if (!(are_they_flags(&strategy, &bench, ac, av)))
 		return (0);
 	stacks.a = parsing(ac, av);

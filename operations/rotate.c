@@ -28,29 +28,29 @@ void	rotate(t_stack **stack)
 	first->next = NULL;
 }
 
-void	ra(t_stack **a, t_bench *bench, int print_op)
+void	ra(t_stack **a, t_bench *bench)
 {
 	rotate(a);
-	if (print_op)
+	if (bench->print_ops)
 		write(1, "ra\n", 3);
 	bench->ra++;
 	bench->ops++;
 }
 
-void	rb(t_stack **b, t_bench *bench, int print_op)
+void	rb(t_stack **b, t_bench *bench)
 {
 	rotate(b);
-	if (print_op)
+	if (bench->print_ops)
 		write(1, "rb\n", 3);
 	bench->rb++;
 	bench->ops++;
 }
 
-void	rr(t_stack **a, t_stack **b, t_bench *bench, int print_op)
+void	rr(t_stack **a, t_stack **b, t_bench *bench)
 {
 	rotate(a);
 	rotate(b);
-	if (print_op)
+	if (bench->print_ops)
 		write(1, "rr\n", 3);
 	bench->rr++;
 	bench->ops++;

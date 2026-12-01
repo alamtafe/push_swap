@@ -24,19 +24,19 @@ void	push(t_stack **dest, t_stack **src)
 	*dest = first;
 }
 
-void	pa(t_stack **a, t_stack **b, t_bench *bench, int print_op)
+void	pa(t_stack **a, t_stack **b, t_bench *bench)
 {
 	push(a, b);
-	if (print_op)
+	if (bench->print_ops)
 		write(1, "pa\n", 3);
 	bench->pa++;
 	bench->ops++;
 }
 
-void	pb(t_stack **b, t_stack **a, t_bench *bench, int print_op)
+void	pb(t_stack **b, t_stack **a, t_bench *bench)
 {
 	push(b, a);
-	if (print_op)
+	if (bench->print_ops)
 		write(1, "pb\n", 3);
 	bench->pb++;
 	bench->ops++;

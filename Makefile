@@ -40,7 +40,7 @@ $(NAME_BONUS): $(OBJ_BONUS)
 	$(CC)  $(CFLAGS) $(OBJ_BONUS) -o $(NAME_BONUS)
 
 %.o: %.c includes/push_swap.h 
-	$(CC) -g $(CFLAGS) -I $(INCLUDES) -c $< -o $@
+	$(CC)  $(CFLAGS) -I $(INCLUDES) -c $< -o $@
 
 clean:
 	rm -f $(OBJ)

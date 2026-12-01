@@ -12,9 +12,6 @@
 
 #include "push_swap.h"
 
-#define INT_MAX 2147483647
-#define INT_MIN -2147483648
-
 static int	check_valid_num(char *av)
 {
 	int	i;
@@ -93,10 +90,10 @@ t_stack	*parsing(int ac, char **av)
 	list = NULL;
 	while (start < ac)
 	{
-		if (!check_is_flag(av[start]))
+		if (check_is_flag(av[start]) == 0)
 		{
 			pars = ft_split(av[start], ' ');
-			if (!add_parst(&list, pars))
+			if (add_parst(&list, pars) == 0)
 			{
 				free_split(pars);
 				free_list(&list);
